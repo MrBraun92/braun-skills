@@ -106,5 +106,5 @@ Automatize no fim do build (falha o build se algo quebrar) e rode de novo no end
 - Declarar "pronto" sem a verificação acima.
 
 ## Referências
-- Google, Search Console, GA4, teste de descoberta e WebMCP: `references/google-e-medicao.md`.
+- Google (AI Overviews, Google-Extended, Search Console, GA4, WebMCP): skill irmã `google-search-ecosystem`.
 - Links oficiais e o que cada um sustenta: `references/fontes.md`. Reconfira datas e nomes de robôs no momento do trabalho.
