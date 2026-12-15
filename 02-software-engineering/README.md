@@ -10,6 +10,7 @@ Este diretório reúne as **Agent Skills** especializadas em arquitetura de soft
 
 | Skill | Descrição |
 |---|---|
+| [agent-experience](./agent-experience/SKILL.md) | Make a website or product friendly to AI agents and AI search (AX/GEO/AEO): llms.txt, per-page Markdown, "Copy for LLM" buttons, "For agents" page, JSON-LD, robots for AI crawlers, with a verification step. |
 | [architecture](./architecture/SKILL.md) | Create or evaluate an architecture decision record (ADR). Use when choosing between technologies (e.g., Kafka vs SQS), documenting a design decisio... |
 | [bug-triage-tdd-planner](./bug-triage-tdd-planner/SKILL.md) | Investigate reported bugs, identify likely root cause, and produce a TDD-based fix plan with RED-GREEN cycles. Use when a bug needs diagnosis befor... |
 | [code-architect](./code-architect/SKILL.md) | Use for system structure, module boundaries, separation of concerns, coupling, dependency direction, and architectural scalability. Not for code sm... |
