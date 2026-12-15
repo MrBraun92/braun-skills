@@ -10,6 +10,7 @@ Este diretório reúne as **Agent Skills** especializadas em arquitetura de soft
 
 | Skill | Descrição |
 |---|---|
+| [agent-experience](./agent-experience/SKILL.md) | Make a website or product friendly to AI agents and AI search (AX/GEO/AEO): llms.txt, per-page Markdown, "Copy for LLM" buttons, "For agents" page, JSON-LD, robots for AI crawlers, with a verification step. |
 | [architecture](./architecture/SKILL.md) | Create or evaluate an architecture decision record (ADR). Use when choosing between technologies (e.g., Kafka vs SQS), documenting a design decisio... |
 | [bug-triage-tdd-planner](./bug-triage-tdd-planner/SKILL.md) | Investigate reported bugs, identify likely root cause, and produce a TDD-based fix plan with RED-GREEN cycles. Use when a bug needs diagnosis befor... |
 | [code-architect](./code-architect/SKILL.md) | Use for system structure, module boundaries, separation of concerns, coupling, dependency direction, and architectural scalability. Not for code sm... |
@@ -25,6 +26,7 @@ Este diretório reúne as **Agent Skills** especializadas em arquitetura de soft
 | [domain-language-cartographer](./domain-language-cartographer/SKILL.md) | Extract, normalize, and document domain terminology into a canonical glossary with definitions, relationships, aliases to avoid, and ambiguity flag... |
 | [error-detective](./error-detective/SKILL.md) | Root-cause analysis for production errors in EventPro — cross-references stack trace, server logs (pino / console), recent git log, the lines of co... |
 | [github-gem-seeker](./github-gem-seeker/SKILL.md) | > |
+| [google-search-ecosystem](./google-search-ecosystem/SKILL.md) | Audit a site for Google in the AI-search era: AI Overviews/AI Mode controls, Google-Extended, indexability, hreflang/SSG, structured data, Search Console baseline, GA4 AI referrals, WebMCP pilot. |
 | [implementation-engineer](./implementation-engineer/SKILL.md) | Use for building, implementing, scaffolding, prototyping, and writing code when requirements are clear enough to execute. Not for reviewing existin... |
 | [incident-response](./incident-response/SKILL.md) | Run an incident response workflow — triage, communicate, and write postmortem. Trigger with "we have an incident", "production is down", an alert t... |
 | [module-interface-designer](./module-interface-designer/SKILL.md) | Design and compare alternative technical interfaces for modules, APIs, services, adapters, and contracts. Use when a system needs a clean contract ... |
