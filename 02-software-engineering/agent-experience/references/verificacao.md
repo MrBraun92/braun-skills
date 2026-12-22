@@ -59,3 +59,7 @@ Abra a página e o `.md` lado a lado em 3 páginas de tipos diferentes (home, do
 
 ## Teste com um agente
 Prompt-modelo para um agente sem contexto: "Usando só o site SEU-SITE (e seus arquivos llms.txt e .md), responda: 1) o que é; 2) para quem; 3) como começar; 4) limites; 5) como contatar. Cite a URL de cada resposta e diga o que não encontrou." Registre as lacunas e corrija as páginas. Repita em cada idioma.
+
+## Teste de execução (quando o produto oferece uma ação)
+Prompt-modelo: "Partindo só de SEU-SITE, descubra como fazer AÇÃO (ex.: conectar a integração e concluir uma tarefa de exemplo). Use apenas dados fictícios, pare e diga quando precisar de login, permissão ou confirmação humana, e mostre a prova de que terminou (artefato, estado ou resposta observável)."
+Registre três linhas separadas: **entendeu** (achou o guia certo?), **bloqueio esperado** (login/permissão apareceu onde devia?) e **resultado** (concluído com prova, só aceito, ou falhou). Repita em um segundo cliente com suporte diferente e anote a limitação, sem prometer equivalência. Site só informativo: "não se aplica".

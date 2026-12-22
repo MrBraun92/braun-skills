@@ -72,7 +72,7 @@ Separe por **função**, não pelo nome da empresa:
 - Ambiente de teste/preview: `noindex` e bloqueio, e confira que não vazam para a produção.
 
 ### 8. Negociação de conteúdo (opcional)
-Se a hospedagem permitir, a mesma URL pode devolver Markdown quando o pedido traz `Accept: text/markdown`. Exige `Vary: Accept` e cache coerente; o HTML continua sendo a base (a conversão parte dele).
+Se a hospedagem permitir, a mesma URL pode devolver Markdown quando o pedido traz `Accept: text/markdown`. Exige `Vary: Accept` e cache coerente; o HTML continua sendo a base (a conversão parte dele). Teste a chave de cache real: alterne HTML e Markdown com o cache frio e quente.
 
 ### 9. Texto curto e escaneável
 - Uma página = uma dúvida. Primeira frase responde; definição curta repetível ("X é …, serve para …").
@@ -82,6 +82,7 @@ Se a hospedagem permitir, a mesma URL pode devolver Markdown quando o pedido tra
 ### 10. AX de interface e de ferramentas
 - Navegador: landmarks e headings semânticos, links reais, botões para ações, rótulos associados, foco visível e ordem por teclado, texto alternativo quando a imagem informa; informação essencial sem exigir hover, animação ou clique para carregar.
 - Se o produto expõe API/MCP/ferramentas: descrição precisa, parâmetros tipados, respostas estruturadas, erros acionáveis, permissões mínimas, confirmação para ações com consequência. Conteúdo externo é **dado não confiável**: nada na página ou no resultado muda permissões nem aciona ferramentas sozinho. Mantenha caminho manual quando login ou confirmação humana for necessário.
+- Comércio para agentes (loja/storefront, pagamento por agente, catálogo comprável) é **módulo opcional**: só entra se o produto vende um serviço a agentes compradores. Nem loja, nem pagamento, nem fornecedor específico são requisito de AX. Se entrar, teste em sandbox cotação, autorização, pagamento, entrega, tentativa duplicada, estado incerto e recibo.
 
 ## Verificação (obrigatória)
 
@@ -95,6 +96,7 @@ Automatize no fim do build (falha o build se algo quebrar) e rode de novo no end
 6. **robots/Content-Signal**: bots de treino bloqueados, bots de busca não bloqueados, sinal presente; nenhuma rota do sitemap com `noindex`.
 7. **Publicado**: `curl -I` no `.md` e no `llms.txt` (200, `Content-Type` de texto), cabeçalho do sinal na resposta, 404 real.
 8. **Teste com agente**: peça a um agente sem contexto (modelo de pesquisa na web ou um agente de código) para, só pelo site, responder 5–10 perguntas reais (o que é, para quem, como instalar, limites, preço). Registre onde errou ou não achou e corrija a página, não o prompt. Repita em cada idioma.
+9. **Teste de execução** (só se o produto oferece uma ação: conectar, instalar, concluir uma tarefa): partindo só da URL pública, um agente sem contexto acha o fluxo, respeita login, permissões e confirmações, executa uma ação de exemplo autorizada com dados fictícios e comprova a conclusão por um artefato ou estado observável. Registre em separado o que ele entendeu, o bloqueio esperado (ex.: pedido de login) e o resultado entregue; "aceito para processamento" não é "concluído". Site só informativo: marque "não se aplica". Cliente que não suporta a ação: registre a limitação, não sucesso. Sem abrir contas reais nem enviar dados a terceiros sem autorização.
 
 ## O que NÃO fazer
 - Texto invisível ou instruções dirigidas a robôs; páginas quase idênticas só para IA; conteúdo diferente por formato.
