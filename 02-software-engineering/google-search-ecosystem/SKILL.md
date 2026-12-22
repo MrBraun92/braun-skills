@@ -35,7 +35,7 @@ Mescle com as regras reais; grupos específicos não herdam o `*`.
 ## 2. Verificações de acesso e indexação
 - `noindex` desliga a elegibilidade (e só é lido se a URL não estiver bloqueada), `nosnippet` remove snippets, `data-nosnippet` protege trechos, `max-snippet` limita a prévia. Cheque meta robots e `X-Robots-Tag`.
 - Confirme que WAF/CDN/bot-fight não desafia o Googlebot real. User-agent digitado à mão só diagnostica; a prova vem de Inspeção de URL e de eventos de bots verificados.
-- Se usar negociação Markdown na borda, declare `Content-Signal` na origem (`search=yes, ai-input=yes, ai-train=no`); sem ele, o padrão do serviço pode permitir treino. Complementa, não substitui, o Google-Extended.
+- Se usar negociação Markdown na borda, declare `Content-Signal` na origem (ex.: `search=yes, ai-input=yes, ai-train=no`, conforme a política do dono); sem ele, o padrão do serviço pode permitir treino. Complementa, não substitui, o Google-Extended.
 - Cada hostname público tem o seu robots; ambientes privados e API ficam atrás de autenticação.
 
 ## 3. JavaScript, SSG, idiomas e sitemap

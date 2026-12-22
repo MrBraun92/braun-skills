@@ -1,6 +1,6 @@
 ---
 name: agent-experience
-description: Make a website or product friendly to AI agents and AI search (Agent Experience, AX; also GEO/AEO). Use when adding or auditing llms.txt and llms-full.txt, a Markdown (.md) version of every page, "Copy for LLM" and "View as Markdown" buttons, a "For agents" page, JSON-LD structured data, robots.txt rules for AI crawlers, Content-Signal, hreflang/sitemap for agents, or when asked to test whether an agent can read and use a site. Includes a verification step that every page has a matching .md.
+description: Make a website or product friendly to AI agents and AI search (Agent Experience, AX; also GEO/AEO). Use when adding or auditing llms.txt and llms-full.txt, a Markdown (.md) version of every page, "Copy for LLM" and "View as Markdown" buttons, a "For agents" page, JSON-LD structured data, robots.txt rules for AI crawlers, Content-Signal, hreflang/sitemap for agents, or when asked to test whether an agent can read and use a site. Includes a verification step that every page has a matching .md. Not for a general SEO audit (use seo-audit) or Google-specific setup such as Search Console, AI Overviews and Google-Extended (use google-search-ecosystem).
 ---
 
 # Agent Experience (AX)
@@ -26,7 +26,7 @@ Antes de começar, diga o que é fato e o que é estimativa: llms.txt, Markdown 
 
 ### 2. Uma versão `.md` por página pública
 - Gere o `.md` **a partir do mesmo HTML/fonte** da página (no build), nunca à mão. Assim página e Markdown não divergem.
-- Convenção de caminho: `/pagina` → `/pagina.md` (e `/` → `/index.md`). Anuncie no HTML: `<link rel="alternate" type="text/markdown" href="/pagina.md">`.
+- Convenção de caminho: `/pagina` → `/pagina.md`; rota terminada em `/` vira `index.md` (`/` → `/index.md`, `/en/` → `/en/index.md`). Anuncie no HTML: `<link rel="alternate" type="text/markdown" href="/pagina.md">`.
 - Fica **fora** do `.md`: SVG e decoração, formulários, menus, botões sem texto próprio (setas, alças), controles de demonstração, texto só para leitor de tela. Marque controles com um atributo (ex.: `data-md="fora"`) para o conversor ignorar.
 - Só páginas públicas geram `.md`. Nunca áreas autenticadas, prévias, logs, dados pessoais ou segredos.
 - Decida (e meça) se os `.md` levam `X-Robots-Tag: noindex` para não competir com o HTML na busca.
@@ -63,11 +63,11 @@ Mantenha-a como página normal, indexável, com link no rodapé ou menu.
 
 ### 7. robots.txt, bots de IA e Content-Signal
 Separe por **função**, não pelo nome da empresa:
-- **Busca e visitas pedidas por usuário** → liberar (ex.: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Applebot).
+- **Busca e visitas pedidas por usuário** → liberar (ex.: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Applebot). Os agentes acionados por um pedido do usuário (ex.: ChatGPT-User, Perplexity-User) podem não seguir o robots.txt, segundo os próprios fornecedores; para bloqueá-los de fato, use controle na infraestrutura.
 - **Treinamento de modelos** → bloquear se for a sua política (ex.: GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended). Atenção: bloquear `Google-Extended` limita também o uso em alguns produtos generativos fora da Busca; é decisão de dono, registre o trade-off.
 - Reconfira os nomes nas páginas dos fornecedores na data do trabalho; mudam.
 - Cada grupo específico **não herda** o grupo `*`: repita as regras necessárias.
-- Declare a preferência também no sinal: `Content-Signal: search=yes, ai-input=yes, ai-train=no` (no `robots.txt` e na resposta HTTP). Defina na origem; se um serviço converter para Markdown na borda e a origem não declarar, o padrão dele pode permitir treino.
+- Declare a preferência também no sinal: `Content-Signal: search=yes, ai-input=yes, ai-train=no` (valores conforme a política do dono; no `robots.txt` e na resposta HTTP). Defina na origem; se um serviço converter para Markdown na borda e a origem não declarar, o padrão dele pode permitir treino.
 - robots.txt é política, não proteção. Áreas privadas precisam de autenticação real; WAF/limites de taxa/verificação de bots ficam na infraestrutura. Cada hostname público tem o seu robots.
 - Ambiente de teste/preview: `noindex` e bloqueio, e confira que não vazam para a produção.
 
